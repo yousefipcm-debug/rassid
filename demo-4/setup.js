@@ -184,8 +184,8 @@
       <div class="form easy q">${label('setup.cash', d.setup.cash, '3. L’argent liquide dans votre caisse', money + ' placeholder="0"')}</div></section>
       <div class="go"><button class="btn p">Commencer</button></div>
       <p class="old">Vous aviez déjà Rassid sur un autre PC ? <label class="lk">Reprendre ma copie<input type="file" id="copy" accept=".json,.rassid"></label></p>${
-          c.copies ? '<p class="old"><button type="button" class="btn" data-a="copies">Copies gardées sur ce PC</button></p>' : ''
-        }</form>`
+        c.copies ? '<p class="old"><button type="button" class="btn" data-a="copies">Copies gardées sur ce PC</button></p>' : ''
+      }</form>`
       );
     };
     const label = (path, v, t, x) => `<label class="w">${t}${inp(path, v, t, x)}</label>`;

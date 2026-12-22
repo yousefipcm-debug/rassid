@@ -48,13 +48,13 @@
     },
     fin(_, b) {
       ui.fin = !ui.fin;
-      sessionStorage.setItem('rassid-fin', ui.fin ? 1 : '');
+      Keep.set('rassid-fin', ui.fin ? 1 : '', 'sessionStorage');
       b.setAttribute('aria-expanded', ui.fin);
     },
     lang() {
       setLang(!Arabic.on);
       try {
-        localStorage.setItem('rassid-lang', Arabic.on ? 'ar' : 'fr');
+        Keep.set('rassid-lang', Arabic.on ? 'ar' : 'fr');
         PC?.setLanguage(Arabic.on ? 'ar' : 'fr');
       } catch {
         // the choice is only lost at the next opening
@@ -549,7 +549,7 @@
   save();
   let lang = null;
   try {
-    lang = PC ? PC.language : localStorage.getItem('rassid-lang');
+    lang = PC ? PC.language : Keep.get('rassid-lang');
   } catch {
     // French when the browser keeps nothing
   }

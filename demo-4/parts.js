@@ -6,7 +6,7 @@ const Parts = (() => {
   const { today, bank, E, db, DEMO } = Books;
 
   const ui = {
-    fin: !!sessionStorage.getItem('rassid-fin'),
+    fin: !!Keep.get('rassid-fin', 'sessionStorage'),
     delay: 0,
     weeks: 8,
     cal: 0,

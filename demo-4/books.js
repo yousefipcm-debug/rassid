@@ -1,6 +1,25 @@
 /* The books: the one saved copy of the company's data, and the money engine that reads it.
    Everyone shares the same `db` object. To put other books in its place, call replace(), never assign db.
    In the PC app the books live in a file kept by the app (window.rassidBooks); in a browser they live in the browser. */
+
+// The browser's own memory. A private window can refuse it: then nothing is kept, and nothing breaks.
+const Keep = {
+  get(k, box = 'localStorage') {
+    try {
+      return window[box].getItem(k);
+    } catch {
+      return null;
+    }
+  },
+  set(k, v, box = 'localStorage') {
+    try {
+      window[box].setItem(k, v);
+      return true;
+    } catch {
+      return false;
+    }
+  },
+};
 const Books = (() => {
   const DEMO = document.documentElement.hasAttribute('data-demo');
   const PC = DEMO ? null : window.rassidBooks || null;
@@ -53,11 +72,7 @@ const Books = (() => {
         ok => ok || books.onFail(),
         () => books.onFail(),
       );
-    try {
-      localStorage.setItem(KEY, text);
-    } catch {
-      books.onFail();
-    }
+    Keep.set(KEY, text) || DEMO || books.onFail();
   };
   books.save = () => write(JSON.stringify(db));
   books.replace = next => {
