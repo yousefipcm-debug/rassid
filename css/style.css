@@ -6,10 +6,10 @@
 
 /* Rassid site. One stylesheet for FR and AR (logical properties, so RTL just works). */
 :root{
-  --ink:#16291f; --ink-2:#161d21; --ink-3:#1f282d; --line-d:#2a353b;
-  --paper:#f7f7f2; --paper-2:#edf0e7; --line:#dfe4dc;
-  --teal:#2c7a55; --teal-d:#174a35; --copper:#2c7a55; --copper-d:#1f6b49;
-  --text:#16291f; --muted:#56645c; --muted-d:#9aa7ad;
+  --ink:#0f1417; --ink-2:#161d21; --ink-3:#1f282d; --line-d:#2a353b;
+  --paper:#f6f4ef; --paper-2:#ebe8df; --line:#dcd8cc;
+  --teal:#2bb3a3; --teal-d:#0f7d72; --copper:#d9843b; --copper-d:#a85a1b;
+  --text:#1b2327; --muted:#5a666c; --muted-d:#9aa7ad;
   --pad:clamp(20px,5vw,56px); --max:1200px;
   --font:'Bricolage Grotesque','Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
@@ -49,11 +49,11 @@ html[dir=rtl] .navlink::after{transform-origin:right}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:translateY(0) scale(.98)}
 .btn-main{background:var(--teal-d);color:#fff}
-.btn-main:hover{background:#103626}
+.btn-main:hover{background:#0b6a60}
 .btn-alt{border-color:var(--text);color:var(--text)}
 .btn-alt:hover{background:var(--text);color:var(--paper)}
 .dark .btn-main{background:var(--teal);color:var(--ink)}
-.dark .btn-main:hover{background:#3a8f67}
+.dark .btn-main:hover{background:#4cc7b8}
 .dark .btn-alt{border-color:#e9ece9;color:#e9ece9}
 .dark .btn-alt:hover{background:#e9ece9;color:var(--ink)}
 @media(max-width:560px){.btns .btn{width:100%;justify-content:center;text-align:center}}
@@ -180,25 +180,3 @@ footer .fine{color:var(--muted-d)}
   .loss:hover{transform:translateY(-2px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.frame img,.btn{transition:none}}
-
-/* ── Bright theme (owner's choice, 2026-12-10): the former dark bands become light tinted bands. ── */
-.dark{background:#ffffff;color:var(--text);border-block:1px solid var(--line)}
-section.dark:nth-of-type(odd){background:linear-gradient(180deg,#eef4ee 0%,#ffffff 100%)}
-.dark .lead,.loss p,footer .fine{color:var(--muted)}
-.loss-grid,.loss,.loss+.loss{border-color:var(--line)}
-.dark .btn-main{background:var(--teal-d);color:#fff}
-.dark .btn-main:hover{background:#103626}
-.dark .btn-alt{border-color:var(--text);color:var(--text)}
-.dark .btn-alt:hover{background:var(--text);color:#fff}
-.dark .frame{box-shadow:0 0 0 1px rgba(15,20,23,.10),0 40px 70px -40px rgba(15,20,23,.35),0 10px 24px -12px rgba(15,20,23,.2)}
-.frame{background:#fff}
-.phone{background:#fff;border-color:#1b2327}
-footer{background:var(--paper-2);color:var(--text);border-top:1px solid var(--line)}
-.five .big,html[lang=ar] .five .big{-webkit-text-stroke:2px #d9d4c6}
-.five .lead{color:var(--muted)}
-footer strong,footer a{color:var(--text)}
-footer .btn-main{color:#fff}
-.bar{background:#eceae4;border-bottom:1px solid var(--line)}
-.bar i{background:#cfcabd}
-.bar i:nth-child(1){background:#e9867a}.bar i:nth-child(2){background:#e8c26b}.bar i:nth-child(3){background:#7cc49a}
-.phone{border-color:#2a3338}
