@@ -549,7 +549,7 @@
   save();
   let lang = null;
   try {
-    lang = PC ? PC.language : Keep.get('rassid-lang');
+    lang = PC ? PC.language : (Books.DEMO && /[?&]lang=(ar|fr)/.exec(location.search)?.[1]) || Keep.get('rassid-lang');
   } catch {
     // French when the browser keeps nothing
   }

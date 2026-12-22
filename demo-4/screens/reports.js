@@ -295,4 +295,29 @@
   };
 
   window.Excel = excel;
+
+  // A polite letter asking one client to pay what is late. Official paper: always in French.
+  Screens.relance = id => {
+    const p = E.party(id),
+      o = p?.kind === 'AR' ? E.openDocs('AR', id).filter(E.late) : [];
+    if (!o.length) return Screens.none();
+    const total = sum(o, E.open),
+      day = new Date(today).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+    return (
+      head(
+        'Lettre de relance',
+        esc(p.name),
+        `<a class="btn" href="#/tiers/${id}">Retour au client</a><button class="btn p" data-a="print">Imprimer</button>`,
+      ) +
+      `<section class="panel letter" lang="fr" dir="ltr"><p class="on">Le ${day}</p><p><b>${esc(p.name)}</b>${p.city ? `<br>${esc(p.city)}` : ''}</p>
+  <p><b>Objet : relance pour règlement de factures échues</b></p><p>Madame, Monsieur,</p>
+  <p>Sauf erreur de notre part, les factures suivantes, arrivées à échéance, restent impayées à ce jour :</p>
+  <table><thead><tr><th>Facture</th><th>Date</th><th>Échéance</th><th class="n">Reste à payer (DA)</th></tr></thead><tbody>${o
+    .map(d => `<tr><td>${esc(d.ref || d.label)}</td><td>${dt(d.date)}</td><td>${dt(d.due)}</td><td class="n">${num(E.open(d))}</td></tr>`)
+    .join('')}</tbody><tfoot><tr><td colspan="3">Total dû</td><td class="n">${num(total)}</td></tr></tfoot></table>
+  <p>Soit : ${Words.dinars(total)}.</p>
+  <p>Nous vous serions reconnaissants de bien vouloir procéder à leur règlement dans les meilleurs délais. Si ce paiement a été effectué entre-temps, nous vous prions de ne pas tenir compte de ce courrier.</p>
+  <p>Veuillez agréer, Madame, Monsieur, l’expression de nos salutations distinguées.</p><p class="on">La Direction</p></section>`
+    );
+  };
 })();

@@ -467,7 +467,7 @@
     notes: [],
     seq: {},
     floor: 0,
-    co: { name: '', activity: '', address: '', tel: '', rc: '', nif: '', logo: null },
+    co: { name: '', activity: '', address: '', tel: '', rc: '', nif: '', nis: '', logo: null },
     setup: { banks: [{}], cash: '' },
   });
   // Why the three first answers cannot be used yet, in words the owner understands. Empty text when all is fine.

@@ -23,7 +23,10 @@ const Keep = {
 const Books = (() => {
   const DEMO = document.documentElement.hasAttribute('data-demo');
   const PC = DEMO ? null : window.rassidBooks || null;
-  const KEY = DEMO ? 'rassid-demo-4' : 'rassid-erp-1';
+  // The demo opened with ?vide starts at the first questions. What is typed in a demo goes when its tab is closed.
+  const EMPTY = DEMO && /[?&]vide(=|&|$)/.test(location.search);
+  const BOX = DEMO ? 'sessionStorage' : 'localStorage';
+  const KEY = EMPTY ? 'rassid-demo-4-vide' : DEMO ? 'rassid-demo-4' : 'rassid-erp-1';
   const today = new Date().toLocaleDateString('sv');
   const COMPANY = {
     name: 'Sarl Exemple Négoce',
@@ -32,6 +35,7 @@ const Books = (() => {
     tel: '0550 00 00 00',
     rc: '',
     nif: '',
+    nis: '',
     logo: null,
   };
 
@@ -44,19 +48,19 @@ const Books = (() => {
     }
     let raw = null;
     try {
-      raw = localStorage.getItem(KEY);
+      raw = Keep.get(KEY, BOX);
       return JSON.parse(raw);
     } catch {
       // unreadable books are put aside, not lost
-      if (raw) localStorage.setItem(KEY + '-abime', raw);
+      if (raw) Keep.set(KEY + '-abime', raw, BOX);
       return null;
     }
   }
   function load() {
     let saved = stored();
     // The example starts fresh every day. A real company is never reset.
-    const fresh = DEMO ? !saved || saved.day !== today : !saved;
-    if (fresh) saved = { ...(DEMO ? Rassid.seed(today) : Rassid.blank()), day: today };
+    const fresh = DEMO ? !saved || (saved.day && saved.day !== today) : !saved;
+    if (fresh) saved = { ...(DEMO && !EMPTY ? Rassid.seed(today) : Rassid.blank()), day: today };
     saved.co = saved.co || COMPANY;
     return saved;
   }
@@ -72,7 +76,7 @@ const Books = (() => {
         ok => ok || books.onFail(),
         () => books.onFail(),
       );
-    Keep.set(KEY, text) || DEMO || books.onFail();
+    Keep.set(KEY, text, BOX) || DEMO || books.onFail();
   };
   books.save = () => write(JSON.stringify(db));
   books.replace = next => {

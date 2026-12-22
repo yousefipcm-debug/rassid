@@ -461,6 +461,9 @@
     // lists, corrections and copies
     Attention: 'انتباه',
     'Copies gardées sur ce PC': 'النسخ المحفوظة على هذا الحاسوب',
+    'Lettre de relance': 'رسالة تذكير بالدفع',
+    'Retour au client': 'الرجوع إلى الزبون',
+    NIS: 'رقم التعريف الإحصائي (NIS)',
     'Copie enregistrée.': 'تم حفظ النسخة.',
     'La copie n’a pas été enregistrée. Choisissez un autre endroit.': 'لم تُحفظ النسخة. اختر مكانًا آخر.',
     'Le fichier de Rassid était abîmé. Rassid a repris la dernière copie automatique : vérifiez vos dernières saisies.':
@@ -798,7 +801,7 @@
       }
       return;
     }
-    if (n.nodeType !== 1 || n.tagName === 'SCRIPT' || n.tagName === 'svg' || n.id === 'lh' || n.classList.contains('paper')) return; // paper stays in French
+    if (n.nodeType !== 1 || n.tagName === 'SCRIPT' || n.tagName === 'svg' || n.id === 'lh' || n.matches('.paper, .letter')) return; // paper stays in French
     for (const a of ATT) {
       const v = n.getAttribute(a);
       if (v) {

@@ -180,7 +180,7 @@
           t === 'releve'
             ? '<button class="btn" data-a="print">Imprimer</button>'
             : `<a class="btn" href="#/rapport/${id}">Rapport à imprimer</a>`
-        }${
+        }${c && late ? `<a class="btn" href="#/relance/${id}">Lettre de relance</a>` : ''}${
           c
             ? ''
             : `<button class="btn" data-a="charge" data-v="${id}">${E.charge(p) ? 'Mettre dans Fournisseurs' : 'Mettre dans Charges'}</button>`

@@ -59,7 +59,7 @@
       Object.values(seq).every(money) &&
       opt(b.floor, money) &&
       isObj(co) &&
-      ['name', 'activity', 'address', 'tel', 'rc', 'nif'].every(k => opt(co[k], text)) &&
+      ['name', 'activity', 'address', 'tel', 'rc', 'nif', 'nis'].every(k => opt(co[k], text)) &&
       opt(logo, x => isObj(x) && /^data:image\/(png|jpeg|svg\+xml|webp);/.test(x.src) && money(x.w) && money(x.h))
     );
   };

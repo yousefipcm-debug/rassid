@@ -83,7 +83,7 @@
     };
     U.letter = (co, u = 'mm', k = 1) => {
       const L = [co.address, co.tel && `Tél. ${co.tel}`].filter(Boolean),
-        I = [co.rc && `RC ${co.rc}`, co.nif && `NIF ${co.nif}`].filter(Boolean);
+        I = [co.rc && `RC ${co.rc}`, co.nif && `NIF ${co.nif}`, co.nis && `NIS ${co.nis}`].filter(Boolean);
       return `<div class="lt">${co.logo ? U.img(co.logo, 900 * k * k, 75 * k, 26 * k, u, co.name) : ''}<div><b>${esc(co.name) || 'Votre entreprise'}</b>${co.activity ? `<span>${esc(co.activity)}</span>` : ''}${L.length ? `<span>${L.map(esc).join(', ')}</span>` : ''}${I.length ? `<span>${I.map(esc).join(', ')}</span>` : ''}</div></div>`;
     };
     U.company = co => {
@@ -96,7 +96,7 @@
       }<label class="btn">${co.logo ? 'Changer' : 'Choisir le logo'}<input type="file" id="logo" accept="image/*"></label>${
         co.logo ? '<button type="button" class="btn" data-a="nologo">Retirer</button>' : ''
       }</div></div>
-      ${f('activity', 'Activité')}${f('tel', 'Téléphone', 'inputmode="tel"')}${f('address', 'Adresse', '', 'w')}${f('rc', 'Registre de commerce (RC)')}${f('nif', 'NIF')}</div>`;
+      ${f('activity', 'Activité')}${f('tel', 'Téléphone', 'inputmode="tel"')}${f('address', 'Adresse', '', 'w')}${f('rc', 'Registre de commerce (RC)')}${f('nif', 'NIF')}${f('nis', 'NIS')}</div>`;
     };
     U.preview = co =>
       `<h2>Vos pages imprimées</h2><div class="paper">${U.letter(co, 'px', 2.1)}<strong>Retards des clients</strong><i></i><i></i><i></i><i></i><i></i></div>`;
